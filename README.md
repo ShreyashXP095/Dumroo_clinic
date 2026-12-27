@@ -1,6 +1,8 @@
 # Mini Clinical Data Platform
 **Dumroo Hackathon 2026 — Problem 3 · Healthcare**
 
+🔗 **Repository:** https://github.com/ShreyashXP095/Dumroo_clinic
+
 > A deterministic, privacy-preserving pipeline that ingests raw synthetic patient records,
 > cleans and de-identifies them, and exposes aggregate-only query endpoints.
 > No LLMs. No external APIs. One command to run.
@@ -12,8 +14,8 @@
 ### 1 — Clone & install
 
 ```bash
-git clone <repo-url>
-cd Dumroo_Clinic
+git clone https://github.com/ShreyashXP095/Dumroo_clinic.git
+cd Dumroo_clinic
 
 python -m venv .venv
 source .venv/Scripts/activate    # Git Bash on Windows
