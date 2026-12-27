@@ -74,7 +74,7 @@ CREATE TABLE IF NOT EXISTS quarantine (
 
 def _date_valid_expr(col: str) -> str:
     """SQL expression that returns TRUE if col is a parseable calendar date."""
-    return f"(TRY_CAST(strptime(split_part({col}, 'T', 1), '%Y-%m-%d') AS DATE) IS NOT NULL)"
+    return f"(TRY_STRPTIME(split_part({col}, 'T', 1), '%Y-%m-%d') IS NOT NULL)"
 
 
 # ── Row-conservation assert ───────────────────────────────────────────────────
@@ -155,8 +155,8 @@ def run_ingestion(data_dir: Path, db_path: Path) -> None:
     # DEATHDATE before BIRTHDATE
     _quarantine_rows(con, "patients", "stg_patients",
         f"DEATHDATE IS NOT NULL AND trim(DEATHDATE)<>'' AND "
-        f"TRY_CAST(strptime(DEATHDATE,'%Y-%m-%d') AS DATE) < "
-        f"TRY_CAST(strptime(BIRTHDATE,'%Y-%m-%d') AS DATE)",
+        f"TRY_STRPTIME(DEATHDATE,'%Y-%m-%d') < "
+        f"TRY_STRPTIME(BIRTHDATE,'%Y-%m-%d')",
         "IMPOSSIBLE_DATE_RANGE", "'DEATHDATE before BIRTHDATE'")
 
     con.execute("""
@@ -210,8 +210,8 @@ def run_ingestion(data_dir: Path, db_path: Path) -> None:
 
     _quarantine_rows(con, "conditions", "stg_conditions",
         f"STOP IS NOT NULL AND trim(STOP)<>'' AND "
-        f"TRY_CAST(strptime(split_part(STOP,'T',1),'%Y-%m-%d') AS DATE) < "
-        f"TRY_CAST(strptime(split_part(START,'T',1),'%Y-%m-%d') AS DATE)",
+        f"TRY_STRPTIME(split_part(STOP,'T',1),'%Y-%m-%d') < "
+        f"TRY_STRPTIME(split_part(START,'T',1),'%Y-%m-%d')",
         "IMPOSSIBLE_DATE_RANGE", "'STOP before START'")
 
     con.execute("""
@@ -251,8 +251,8 @@ def run_ingestion(data_dir: Path, db_path: Path) -> None:
 
     _quarantine_rows(con, "medications", "stg_medications",
         f"STOP IS NOT NULL AND trim(STOP)<>'' AND "
-        f"TRY_CAST(strptime(split_part(STOP,'T',1),'%Y-%m-%d') AS DATE) < "
-        f"TRY_CAST(strptime(split_part(START,'T',1),'%Y-%m-%d') AS DATE)",
+        f"TRY_STRPTIME(split_part(STOP,'T',1),'%Y-%m-%d') < "
+        f"TRY_STRPTIME(split_part(START,'T',1),'%Y-%m-%d')",
         "IMPOSSIBLE_DATE_RANGE", "'STOP before START'")
 
     con.execute("""

@@ -96,7 +96,7 @@ def run_normalization(db_path: Path) -> None:
             INSERT INTO quarantine
             SELECT
                 'observations',
-                md5(PATIENT || CODE || DATE || COALESCE(UNITS,'')),
+                md5(_raw_patient || CODE || DATE || COALESCE(UNITS,'')),
                 'INVALID_UNIT',
                 'HbA1c row with incompatible unit'
             FROM observations
@@ -126,7 +126,7 @@ def run_normalization(db_path: Path) -> None:
             INSERT INTO quarantine
             SELECT
                 'observations',
-                md5(PATIENT || CODE || DATE || 'blank_unit'),
+                md5(_raw_patient || CODE || DATE || 'blank_unit'),
                 'INVALID_UNIT',
                 'HbA1c row with blank unit'
             FROM observations

@@ -138,22 +138,23 @@ Per table: `raw_rows = clean_rows + quarantined_rows`
 - [x] Profiling script run — `scripts/profile_data.py`
 - [x] Scaffold created (`python -m pipeline.run --help` exits 0)
 - [x] Ingestion & quarantine — 70 rows quarantined (medications STOP<START); all conservation checks pass
-- [ ] Normalization
-- [ ] De-identification
-- [ ] Query API + research question
-- [ ] Bad-input tests (all passing)
-- [ ] Bonuses
+- [x] Normalization — 8,541 med dupes + 1,582 obs dupes removed; timestamps stripped; metformin normalized
+- [x] De-identification — HMAC-SHA256 pseudonyms; zero PII columns remain
+- [x] Query API + research question — **66 patients**; cross-check confirmed
+- [x] Bad-input tests — **17/17 passing** (wrong unit, impossible date, orphan, suppression, SQL injection, row-conservation)
+- [ ] Bonuses (date shifting + PII scanner)
+- [ ] Docs & demo
 - [ ] Docs & demo
 
 ---
 
 ## Next Step
-**Phase 4 — Normalization**
-Files: `pipeline/normalize.py`
-Rules: dates → YYYY-MM-DD, metformin → canonical generic name, HbA1c mmol/mol → %, dedup with explicit keys.
-Acceptance: rule-impact report printed; dedup quarantine rows added; conservation checks pass.
+**Phase 8 — Bonuses**
+Files: `pipeline/date_shift.py`, `pipeline/privacy_scan.py`, `tests/test_date_shift.py`
+(a) Per-patient deterministic date shifting — shift all dates by delta_p in [-365,+365], assert research question answer unchanged.
+(b) PII leakage scanner — check all output tables and quarantine log for raw IDs, SSN patterns, banned columns.
 
 ---
 
 ## Last Updated
-27 Dec 2026 — Phase 3 ingestion complete and committed. 70 medications quarantined (STOP < START). Starting normalization.
+27 Dec 2026 — Phase 7 complete. All 17 bad-input tests pass. Two bugs fixed (TRY_STRPTIME for impossible dates; _raw_patient column reference in normalize). Full pipeline answer confirmed at 66. Starting bonuses.
