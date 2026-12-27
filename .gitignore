@@ -1,0 +1,56 @@
+# ── Raw data — NEVER commit ──────────────────────────────────────
+csv_data/
+data/
+*.csv
+*.db
+*.duckdb
+
+# ── Pipeline outputs ─────────────────────────────────────────────
+output/
+*.log
+*.json.bak
+
+# ── Secrets & environment ────────────────────────────────────────
+.env
+*.env
+.env.*
+secrets/
+*.pem
+*.key
+
+# ── Python build artifacts ───────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ── Virtual environments ─────────────────────────────────────────
+.venv/
+venv/
+env/
+.uv/
+
+# ── Test & coverage artifacts ────────────────────────────────────
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# ── IDE ──────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.suo
+*.user
+
+# ── OS ───────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Jupyter (if used for exploration only) ───────────────────────
+.ipynb_checkpoints/
+*.ipynb
