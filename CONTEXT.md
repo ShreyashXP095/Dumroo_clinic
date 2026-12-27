@@ -4,7 +4,7 @@
 ---
 
 ## Project Snapshot
-- **Phase:** 3 — Ingestion & Quarantine
+- **Phase:** 4 — Normalization
 - **Deadline:** 28 Dec 2026, 7:00 PM IST (~24 hrs from start)
 - **OS/Shell:** Windows / Git Bash
 - **Stack:** Python 3.11+ · DuckDB · FastAPI · pytest · uv
@@ -124,10 +124,10 @@ Per table: `raw_rows = clean_rows + quarantined_rows`
 
 | Table | Raw | Clean | Quarantined | Status |
 |---|---|---|---|---|
-| patients | 3,539 | — | — | pending |
-| conditions | 35,874 | — | — | pending |
-| medications | 371,210 | — | — | pending |
-| observations | 1,480,409 | — | — | pending |
+| patients | 3,539 | 3,539 | 0 | ✓ |
+| conditions | 35,874 | 35,874 | 0 | ✓ |
+| medications | 371,210 | 371,140 | 70 (IMPOSSIBLE_DATE_RANGE: STOP < START) | ✓ |
+| observations | 1,480,409 | 1,480,409 | 0 | ✓ |
 
 **Research question answer:** pending  
 **Independent cross-check:** pending
@@ -137,8 +137,7 @@ Per table: `raw_rows = clean_rows + quarantined_rows`
 ## Verification Status
 - [x] Profiling script run — `scripts/profile_data.py`
 - [x] Scaffold created (`python -m pipeline.run --help` exits 0)
-- [ ] Ingestion & quarantine
-- [ ] Ingestion & quarantine
+- [x] Ingestion & quarantine — 70 rows quarantined (medications STOP<START); all conservation checks pass
 - [ ] Normalization
 - [ ] De-identification
 - [ ] Query API + research question
@@ -149,11 +148,12 @@ Per table: `raw_rows = clean_rows + quarantined_rows`
 ---
 
 ## Next Step
-**Phase 3 — Ingestion & Quarantine**  
-Files: `pipeline/ingest.py`  
-Acceptance: row-conservation invariant passes on all 4 tables; rejection log written with reason codes; no PII in log.
+**Phase 4 — Normalization**
+Files: `pipeline/normalize.py`
+Rules: dates → YYYY-MM-DD, metformin → canonical generic name, HbA1c mmol/mol → %, dedup with explicit keys.
+Acceptance: rule-impact report printed; dedup quarantine rows added; conservation checks pass.
 
 ---
 
 ## Last Updated
-27 Dec 2026 — Scaffold complete (`python -m pipeline.run --help` exits 0). Starting ingestion.
+27 Dec 2026 — Phase 3 ingestion complete and committed. 70 medications quarantined (STOP < START). Starting normalization.
