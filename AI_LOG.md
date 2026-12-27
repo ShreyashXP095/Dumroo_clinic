@@ -17,9 +17,7 @@
 |---|---|---|---|
 | 1 | Phase 0 | AI initially assumed data was at `D:\Dumroo_Clinic\data\coherent-clinical-data-csv` based on the agreed convention. Actual path was `D:\Dumroo_Clinic\csv_data\coherent-clinical-data-csv`. | Corrected path after user confirmation. |
 
----
-
-## Rejected Designs
+| 2 | Phase 5 | AI wrote de-identification using Python `fetchall()` to iterate all rows and do pseudonym replacement in Python — timed out at 120s on 1.4M observation rows. | Rewrote to build pseudonym map in Python (3,539 IDs only), bulk-insert into a DuckDB TEMP TABLE, then do all replacements via SQL `JOIN` — completes in seconds. |
 *(none yet)*
 
 ---

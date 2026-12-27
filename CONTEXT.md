@@ -129,8 +129,8 @@ Per table: `raw_rows = clean_rows + quarantined_rows`
 | medications | 371,210 | 371,140 | 70 (IMPOSSIBLE_DATE_RANGE: STOP < START) | ✓ |
 | observations | 1,480,409 | 1,480,409 | 0 | ✓ |
 
-**Research question answer:** pending  
-**Independent cross-check:** pending
+**Research question answer:** 66 patients (verified by independent cross-check)
+**Independent cross-check:** ✓ PASSED — both pipeline query and crosscheck.py return 66
 
 ---
 
