@@ -59,6 +59,11 @@ def main() -> None:
     args.output_dir.mkdir(parents=True, exist_ok=True)
     db_path = args.output_dir / "clinical.duckdb"
 
+    # Always start fresh — idempotent pipeline
+    if db_path.exists():
+        db_path.unlink()
+        print(f"  Removed existing DB at {db_path}")
+
     print(f"[1/5] Ingesting data from {args.data_dir} ...")
     from pipeline.ingest import run_ingestion
     run_ingestion(args.data_dir, db_path)
@@ -82,7 +87,10 @@ def main() -> None:
     con = duckdb.connect(str(db_path))
     result = research_question(con)
     con.close()
-    print(f"\n>>> Research question answer: {result['count']} patients\n")
+    if "suppressed" in result:
+        print(f"\n>>> Research question answer: SUPPRESSED (count < 10)\n")
+    else:
+        print(f"\n>>> Research question answer: {result['count']} patients\n")
 
     print("[5/5] Running PII leakage scan ...")
     from pipeline.privacy_scan import run_scan

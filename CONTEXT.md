@@ -4,7 +4,7 @@
 ---
 
 ## Project Snapshot
-- **Phase:** 4 — Normalization
+- **Phase:** 8 — Bonuses complete, committing
 - **Deadline:** 28 Dec 2026, 7:00 PM IST (~24 hrs from start)
 - **OS/Shell:** Windows / Git Bash
 - **Stack:** Python 3.11+ · DuckDB · FastAPI · pytest · uv
@@ -142,19 +142,18 @@ Per table: `raw_rows = clean_rows + quarantined_rows`
 - [x] De-identification — HMAC-SHA256 pseudonyms; zero PII columns remain
 - [x] Query API + research question — **66 patients**; cross-check confirmed
 - [x] Bad-input tests — **17/17 passing** (wrong unit, impossible date, orphan, suppression, SQL injection, row-conservation)
-- [ ] Bonuses (date shifting + PII scanner)
-- [ ] Docs & demo
+- [x] Bonuses — **date shifting (7/7 tests)** + **PII leakage scanner** — 24/24 total tests passing
+- [ ] Docs & demo (Phase 9)
 - [ ] Docs & demo
 
 ---
 
 ## Next Step
-**Phase 8 — Bonuses**
-Files: `pipeline/date_shift.py`, `pipeline/privacy_scan.py`, `tests/test_date_shift.py`
-(a) Per-patient deterministic date shifting — shift all dates by delta_p in [-365,+365], assert research question answer unchanged.
-(b) PII leakage scanner — check all output tables and quarantine log for raw IDs, SSN patterns, banned columns.
+**Phase 9 — Docs & Demo Prep**
+Files: `README.md` (finalize one-command run), `DESIGN.md` (architecture, limits, normalization rules, differencing-attack defence, AI log reference).
+Acceptance: `python -m pipeline.run --help` still works; README covers setup + run + API; DESIGN.md covers all rubric items.
 
 ---
 
 ## Last Updated
-27 Dec 2026 — Phase 7 complete. All 17 bad-input tests pass. Two bugs fixed (TRY_STRPTIME for impossible dates; _raw_patient column reference in normalize). Full pipeline answer confirmed at 66. Starting bonuses.
+27 Dec 2026 — Phase 8 complete. 24/24 tests pass. Date shifting + PII scanner both implemented and verified. Starting docs.

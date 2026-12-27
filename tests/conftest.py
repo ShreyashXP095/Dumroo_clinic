@@ -102,7 +102,7 @@ def _make_db(tmp_path: Path, patients, conditions, medications, observations) ->
     and return an open read-write connection to the in-memory-ish DuckDB.
     """
     data_dir = tmp_path / "data"
-    data_dir.mkdir()
+    data_dir.mkdir(parents=True, exist_ok=True)
     db_path = tmp_path / "test.duckdb"
 
     _write_csv(data_dir, "patients.csv",     patients)
