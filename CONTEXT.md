@@ -4,7 +4,7 @@
 ---
 
 ## Project Snapshot
-- **Phase:** 8 — Bonuses complete, committing
+- **Phase:** 9 — COMPLETE ✅
 - **Deadline:** 28 Dec 2026, 7:00 PM IST (~24 hrs from start)
 - **OS/Shell:** Windows / Git Bash
 - **Stack:** Python 3.11+ · DuckDB · FastAPI · pytest · uv
@@ -143,17 +143,22 @@ Per table: `raw_rows = clean_rows + quarantined_rows`
 - [x] Query API + research question — **66 patients**; cross-check confirmed
 - [x] Bad-input tests — **17/17 passing** (wrong unit, impossible date, orphan, suppression, SQL injection, row-conservation)
 - [x] Bonuses — **date shifting (7/7 tests)** + **PII leakage scanner** — 24/24 total tests passing
-- [ ] Docs & demo (Phase 9)
+- [x] Docs & demo — README.md, DESIGN.md, scripts/demo.py — all verified end-to-end
 - [ ] Docs & demo
 
 ---
 
 ## Next Step
-**Phase 9 — Docs & Demo Prep**
-Files: `README.md` (finalize one-command run), `DESIGN.md` (architecture, limits, normalization rules, differencing-attack defence, AI log reference).
-Acceptance: `python -m pipeline.run --help` still works; README covers setup + run + API; DESIGN.md covers all rubric items.
+**SUBMISSION READY** — all phases complete.
+
+Run for judges:
+```bash
+python -m pipeline.run --data-dir <path> --output-dir output --salt <salt>
+python scripts/demo.py  --data-dir <path> --salt <salt> --skip-pipeline
+pytest tests/ -v
+```
 
 ---
 
 ## Last Updated
-27 Dec 2026 — Phase 8 complete. 24/24 tests pass. Date shifting + PII scanner both implemented and verified. Starting docs.
+27 Dec 2026 — All 9 phases complete. 24/24 tests pass. Research answer 66 confirmed by independent cross-check. Demo script verified end-to-end. Ready for submission.
